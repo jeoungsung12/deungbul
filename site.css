@@ -4,9 +4,12 @@
 @font-face { font-family: HillSans; src: url(font/sans.woff) format("woff"); font-display: swap; }
 :root { --night: #09131b; --deep: #050b11; --white: #F2ECDB; --dim: #BDB9AB; --red: #E04632; --brass: #E9B960; --ink: #211E1C; --ink-red: #B02A1B; --ink-blue: #214D8A; --side: clamp(22px, 7vw, 120px); color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
+@font-face { font-family: HillBrushJa; src: url(font/brush-ja.woff) format("woff"); font-display: swap; }
+@font-face { font-family: HillSansJa; src: url(font/sans-ja.woff) format("woff"); font-display: swap; }
 html { -webkit-text-size-adjust: 100%; }
 body { background: var(--night); color: var(--white); font: 17px/1.75 HillSans, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
 .brush { font-family: HillBrush, HillSans, sans-serif; font-weight: 400; line-height: 1.02; letter-spacing: -.01em; }
+html:lang(ja) body { font-family: HillSansJa, "Hiragino Sans", "Noto Sans JP", sans-serif; word-break: normal; line-break: strict; } html:lang(ja) .brush, html:lang(ja) .tag { font-family: HillBrushJa, HillSansJa, sans-serif; line-height: 1.16; }
 h2.brush { font-size: clamp(54px, 6.6vw, 96px); }
 a { color: inherit; text-underline-offset: 4px; }
 a:focus-visible, .reel:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
@@ -23,7 +26,7 @@ section { position: relative; overflow-x: hidden; overflow-x: clip; }
 
 /* 마분지 꼬리표 단추 */
 .tag { display: grid; place-items: center; width: min(320px, 100%); aspect-ratio: 797 / 224; margin-left: -14px; padding: 0 18px 9px 56px; background: url(img/tag.webp) center / 100% 100% no-repeat; color: var(--ink); font: 21px/1.2 HillDisplay, HillSans, sans-serif; text-decoration: none; transition: scale .13s; }
-html:lang(en) .tag { font-size: 17px; white-space: nowrap; }
+html:lang(en) .tag, html:lang(ja) .tag { font-size: 17px; white-space: nowrap; }
 .tag:hover { filter: brightness(1.08); } .tag:active { scale: .95; }
 
 /* 처음 */
@@ -36,6 +39,8 @@ html:lang(en) .tag { font-size: 17px; white-space: nowrap; }
 .hero .line { margin-top: 8px; } .hero .sub { margin-top: 6px; font-size: 20px; }
 .hero .go p { margin-bottom: 10px; text-shadow: 0 0 14px var(--deep), 0 0 4px var(--deep); }
 html:lang(en) .hero h1 { font-size: 92px; line-height: .8; } html:lang(en) .hero .art { top: 222px; } 
+.lang a + a { margin-left: 14px; }
+html:lang(ja) .hero h1 { font-size: 92px; line-height: .95; } html:lang(ja) .hero .art { top: 222px; } html:lang(ja) .promise h2 { font-size: clamp(29px, 4.4vw, 62px); line-height: 1.35; } html:lang(ja) h2.brush { font-size: clamp(38px, 5vw, 74px); }  html:lang(ja) .waves b { font-size: 34px; }
 .lang { position: absolute !important; z-index: 1; top: 14px; right: var(--side); padding: 10px 0 10px 14px; font-size: 15px; }
 
 /* 세 번 */
@@ -56,9 +61,9 @@ html:lang(en) .promise h2 { font-size: clamp(42px, 4.6vw, 66px); }
 .map span { position: absolute; font-size: 35px; white-space: nowrap; }
 .map .foe { left: 62%; top: 13%; color: var(--ink-red); } .map .us { left: 61%; top: 35%; color: var(--ink-blue); } .map .ship { left: 55.5%; top: 71%; color: var(--ink-blue); }
 .acts p { color: var(--dim); }
-.acts ol { counter-reset: act; margin-top: 18px; }
-.acts li { counter-increment: act; position: relative; padding: 14px 0 14px 46px; }
-.acts li::before { content: counter(act); position: absolute; left: 0; top: 14px; font: 30px/1 HillSans, sans-serif; color: var(--brass); }
+.acts ol { margin-top: 18px; }
+.acts li { position: relative; padding: 14px 0 14px 46px; }
+.acts li::before { content: ""; position: absolute; left: 0; top: 28px; width: 24px; height: 2px; background: var(--brass); }
 .acts b { font-weight: inherit; color: var(--brass); }
 
 /* 손에 쥔 것 */
@@ -76,7 +81,7 @@ html:lang(en) .promise h2 { font-size: clamp(42px, 4.6vw, 66px); }
 .roll { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin-top: 26px; }
 .roll li { display: flex; align-items: end; gap: 8px; } .roll span { font-size: 42px; white-space: nowrap; } .roll i { flex: 0 0 40px; border-bottom: 2px solid var(--ink); margin-bottom: 6px; }
 
-@media (max-width: 899px) { html:lang(en) .map span { font-size: 26px; } html:lang(en) .roll { gap: 14px; } html:lang(en) .roll span { font-size: 34px; } html:lang(en) .roll i { flex-basis: 26px; } }
+@media (max-width: 899px) { html:lang(ja) .map span { font-size: 27px; } html:lang(ja) .roll { gap: 12px; } html:lang(ja) .roll span { font-size: 25px; } html:lang(ja) .roll i { flex-basis: 18px; } html:lang(en) .map span { font-size: 26px; } html:lang(en) .roll { gap: 14px; } html:lang(en) .roll span { font-size: 34px; } html:lang(en) .roll i { flex-basis: 26px; } }
 
 /* 화면 */
 .shots { padding: 40px 0 90px; } .shots h2 { padding: 0 var(--side); }
@@ -100,6 +105,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; } footer nav a { paddi
   .hero { min-height: min(100svh, 980px); padding: 9vh var(--side) 7vh; }
   .hero .art { width: max(118svh, 62vw); left: auto; right: 0; top: 50%; translate: 0 -50%; -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); }
   .hero h1 { font-size: clamp(170px, 16.5vw, 260px); } .hero .line { width: 460px; height: 22px; } .hero .sub { font-size: 26px; margin-top: 14px; }
+  html:lang(ja) .hero h1 { font-size: clamp(120px, 11vw, 176px); } html:lang(ja) .hero .art { top: 50%; } html:lang(ja) .tag { font-size: 21px; }
   html:lang(en) .hero h1 { font-size: clamp(130px, 12vw, 190px); } html:lang(en) .hero .art { top: 50%; } html:lang(en) .tag { font-size: 21px; }
   .hero .go p { max-width: 25em; } .lang { top: 26px; right: 36px; font-size: 16px; }
   .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--deep)); } .hero .go { z-index: 1; }
@@ -119,7 +125,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; } footer nav a { paddi
   .hands li:first-child { grid-column: 2; } .hands li:nth-child(odd) { translate: 0 60px; }
 
   .book { display: grid; grid-template-columns: 1fr 1fr; width: min(1240px, 92vw); aspect-ratio: 1828 / 1028; margin: 130px auto; background: url(img/ledger.webp) center / 100% 100%; }
-  .leaf { border: 0; padding: 13% 13% 0 16%; } .leaf + .leaf { padding: 13% 16% 0 12%; } .leaf p { font-size: 22px; } .tally { width: 400px; height: 117px; margin-block: 44px 40px; } .roll { gap: 26px 30px; margin-top: 40px; } .roll span { font-size: 56px; } .roll i { flex-basis: 56px; }
+  .leaf { border: 0; padding: 13% 13% 0 16%; } .leaf + .leaf { padding: 13% 16% 0 12%; } .leaf p { font-size: 22px; } .tally { width: 400px; height: 117px; margin-block: 44px 40px; } .roll { gap: 26px 30px; margin-top: 40px; } .roll span { font-size: 56px; } .roll i { flex-basis: 56px; } html:lang(ja) .roll span { font-size: 36px; } html:lang(ja) .roll i { flex-basis: 30px; }
 
   .end { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; padding-top: 130px; } .end .text { padding-bottom: 110px; }
   .stand { width: 400px; margin: 0 auto; } .stand .fire { width: 1100px; }
@@ -129,5 +135,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; } footer nav a { paddi
   .leaf h2.brush { font-size: 4vw; } .leaf p { font-size: 17px; line-height: 1.55; } .leaf .line { margin: 6px 0 12px; }
   .tally { width: 280px; height: 82px; margin-block: 24px 20px; }
   .roll { gap: 10px 14px; margin-top: 16px; } .roll span { font-size: 3.6vw; } .roll i { flex-basis: 26px; }
+  html:lang(ja) .roll { gap: 10px 14px; } html:lang(ja) .roll span { font-size: 2.2vw; } html:lang(ja) .roll i { flex-basis: 22px; }
   html:lang(en) .roll { gap: 10px 14px; } html:lang(en) .roll span { font-size: 2.8vw; } html:lang(en) .roll i { flex-basis: 22px; }
 }
